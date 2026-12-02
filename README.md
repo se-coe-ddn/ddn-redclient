@@ -8,15 +8,25 @@ Portable client for **DDN Infinia**: realm administration, S3 browse and transfe
 
 ## Download
 
-Installers for Linux, Windows, and macOS are published on this repository’s **Releases** page (not in the git tree).
+Installers for Linux, Windows, and macOS are published on this repository’s **Releases** page (not in the git tree). Pick the asset that matches both your **OS** and your **CPU**.
 
-| Platform | Typical assets |
-| --- | --- |
-| Debian / Ubuntu | `red-demo-client_*.deb` (Ubuntu **24.04+** / Debian **12+** when frozen on 24.04) |
-| RHEL / Rocky | `red-demo-client-*.rpm` (RHEL/Rocky **9+** when frozen on that baseline) |
-| Linux / macOS / Windows | platform zip (`red-demo-client_<version>_<os>-<arch>.zip`) |
+### Which Linux file?
 
-Linux packages need **glibc ≥ the freeze host** (not a specific kernel). See **[INSTALL.md](INSTALL.md)** for the full matrix, which file to pick, and how to install or upgrade. After install: `redclient help platforms`.
+| Your machine | Debian / Ubuntu | RHEL / Rocky |
+| --- | --- | --- |
+| Intel / AMD **x86_64** | `red-demo-client_*_amd64.deb` | `red-demo-client-*.x86_64.rpm` |
+| Arm **aarch64** | `red-demo-client_*_arm64.deb` | `red-demo-client-*.aarch64.rpm` |
+
+Same CPU, different package name: Debian uses `amd64` / `arm64`; RPM uses `x86_64` / `aarch64`.
+
+| Platform | Asset | Notes |
+| --- | --- | --- |
+| Debian / Ubuntu | `.deb` above | Ubuntu **24.04+** / Debian **12+** when frozen on 24.04 |
+| RHEL / Rocky | `.rpm` above | RHEL/Rocky **9+** when frozen on that baseline |
+| macOS | `red-demo-client_*_macos-arm64.zip` or `*_macos-x86_64.zip` | Match the Mac CPU |
+| Windows | `red-demo-client_*_windows-amd64.zip` | 64-bit Windows |
+
+Linux packages need **glibc ≥ the freeze host** (not a specific kernel). See **[INSTALL.md](INSTALL.md)** for install commands, upgrades, and the full matrix. After install: `redclient help platforms`.
 
 ## License
 
