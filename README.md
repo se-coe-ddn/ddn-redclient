@@ -2,9 +2,21 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Version 4.0.23** · 2026-11-25 · **Phase 3** · see [CHANGELOG.md](CHANGELOG.md)
+**Version 4.0.24** · 2026-12-05 · **Phase 3** · see [CHANGELOG.md](CHANGELOG.md)
 
 Portable client for **DDN Infinia**: realm administration, S3 browse and transfer, cluster monitoring, and S3 load generation — as a CLI (`redclient`) and a desktop window (`redclient gui`).
+
+## Prerequisites
+
+RedClient is a **demo / operations client for an already-installed Infinia system**. It does not install, bootstrap, or define the cluster for you.
+
+Before you can use it, finish Infinia configuration and installation at least through:
+
+- A **defined, functioning cluster** on the realm
+- A working **`realm_admin`** login (password known) against that realm’s RED API URL
+- **Network reachability** from the RedClient host to the realm endpoint **and** to the Infinia cluster nodes (DNS or hosts-file resolution for node names and tenant S3 vhosts such as `{tenant}.s3`)
+
+Until those are in place, `redclient` / `redclient gui` cannot log in, provision tenants, browse S3, or run load gen. After that baseline, save the realm account (`redclient account add realm` or the GUI login) and continue with `redclient help start`.
 
 ## Download
 

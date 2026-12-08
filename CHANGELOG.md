@@ -1,5 +1,34 @@
 # Changelog
 
+## 4.0.24 — 2026-12-05
+
+### Provision / grants
+- Cap grants after CreateService use cluster-scoped `Level: <cluster>/<tenant>` (slash-only Level was 401 on nested caps)
+- Provision soft-fails individual grants and continues; CreateService HTTP 400 treated as already-exists
+
+### Inventory / Access after provision
+- Live buckets and services fall back through tenant session, cluster `/services`, S3 ListBuckets, and local key rows so a blank inventory is less likely after a fresh provision
+- Access list builds from tenant clients plus local secret rows when realm Bearer alone returns empty or 401
+
+### Local accounts reconcile
+- New `redclient account reconcile` compares the encrypted store to live Infinia users / tenants / access keys (`absent`, `stale-key`, `cluster-only`, optional login check)
+- `--remove-absent` (or GUI Management → Settings → Local accounts) purges orphan local user/S3 rows without deleting realm accounts; Sync users imports cluster-only identities
+- Help topics and Settings category outline updated for reconcile
+- Probe failures (busy/timeout) show `unknown` instead of false `absent`
+
+### Connectivity / API queue
+- Connected badge shows `Connected · …` while GET `/version` is pending; retries soft-fill when the management budget was full
+- Click the badge (or Settings → Client → Cluster API traffic) for in-flight management-call status and **Clear stuck calls** (also lifts the post-cancel slow hold)
+- Clear stuck calls no longer re-floods the queue (quiet period + soft `/version` probe only); rejected begins no longer immortalize the slow hold; idle status shows Badge / last probe or clear instead of only “none in flight”
+- Browse paints from cache / saved-key `ListBuckets` (S3 path) when the management API is congested — no longer blanks the sidebar behind hung `/tenants` walks; GET `/version` uses a short timeout + priority flight slot; default RED timeouts shortened so stuck slots free faster
+- **S3 Browse is separate from Infinia management**: bucket list / folder open / put-get use saved keys + `{tenant}.s3` only (`allow_management=False`); Connected version probe and Local accounts sync keep the RED flight budget to themselves
+- Upper-right badge is **Connected** only after a successful realm `GET /version`; timeouts / probe failures show **Offline** (S3 Browse no longer keeps the badge Connected)
+- REST management calls retry at most 3 times on timeout/connection errors, then fail with `after N attempts`; realm badge probe and auto pane refresh use the same bounded-retry rule (no endless loops)
+- README Prerequisites: functioning cluster, `realm_admin`, and network resolution before using RedClient
+
+### User Manual
+- Getting started Prerequisites; Settings → Local accounts + Client Cluster API pages; Connected badge / Cluster API status captures; Demo outline and `settings.svg` updated
+
 ## 4.0.23 — 2026-11-25
 
 ### User Manual
