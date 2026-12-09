@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.0.25 — 2026-12-09
+
+### S3 Browse Quick Actions and menus
+- Icon-only **Quick Actions** strip above the labeled toolbar (Selection → Bucket → View, matching the dropdowns). Customize via **⋯** or right-click; order saved in `gui.json` (`browse_quick_actions`)
+- **Selection** and **Bucket** menu items now have icons (shared with Quick Actions)
+- **View**: Expand all versions / Collapse all versions (Explorer); capacity status sums visible expanded version sizes; filters still apply to version children
+- Versions filter: `>2` / `<2` compare numeric VersionId when present (use `count:>2` for count-only); All-versions list rows no longer go blank for `<N`
+
+### Scheduled Jobs
+- Version-daily Add/Edit uses Tenant / Bucket / S3 account dropdowns from live inventory (same pattern as Trim)
+
+### User Manual
+- S3 Browse chapter, Getting started, Demo outline, and figures updated for Quick Actions, menu icons, Expand/Collapse all versions, and View menu
+
 ## 4.0.24 — 2026-12-05
 
 ### Provision / grants

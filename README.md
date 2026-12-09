@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Version 4.0.24** · 2026-12-05 · **Phase 3** · see [CHANGELOG.md](CHANGELOG.md)
+**Version 4.0.25** · 2026-12-09 · **Phase 3** · see [CHANGELOG.md](CHANGELOG.md)
 
 Portable client for **DDN Infinia**: realm administration, S3 browse and transfer, cluster monitoring, and S3 load generation — as a CLI (`redclient`) and a desktop window (`redclient gui`).
 
