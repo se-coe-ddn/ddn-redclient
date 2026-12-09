@@ -2,6 +2,13 @@
 
 ## 4.0.25 — 2026-12-09
 
+### Add user 401 on cluster Level
+- `POST /user` still tries `Level: <cluster>/<tenant>` first. When that returns 401 Authenticate (seen on `home_cluster` for `s3user`), it retries `Level: /<tenant>` with the same cap
+
+### S3 Browse account in use
+- Opening a bucket or folder selects that tenant's admin (`redadmin`, `oladmin`) instead of leaving the User menu on `(auto)`, and switches when the tenant changes
+- The sidebar line under the menu and the path status say which account is signing (`Using redadmin`, `as redadmin`). An explicit pick, including `(auto)`, is kept for that tenant
+
 ### S3 Browse Quick Actions and menus
 - Icon-only **Quick Actions** strip above the labeled toolbar (Selection → Bucket → View, matching the dropdowns). Customize via **⋯** or right-click; order saved in `gui.json` (`browse_quick_actions`)
 - **Selection** and **Bucket** menu items now have icons (shared with Quick Actions)
